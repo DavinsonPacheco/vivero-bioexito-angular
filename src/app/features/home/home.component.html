@@ -1,0 +1,92 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="hero-content container animate-fade-in">
+    <span class="hero-badge"><i class="bi bi-geo-alt-fill"></i> Ocaña, Norte de Santander</span>
+    <h1 class="hero-title">Cultivamos el éxito de tu campo</h1>
+    <p class="hero-subtitle">
+      En Vivero <strong>Bioéxito</strong> proveemos plántulas de alta calidad genética, asesoría especializada en cítricos y somos líderes regionales en la técnica del cultivo de aguacate.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/catalogo" class="btn btn-primary btn-lg">
+        <i class="bi bi-grid-fill"></i> Explorar Catálogo
+      </a>
+      <a routerLink="/aguacate" class="btn btn-outline-white btn-lg">
+        <i class="bi bi-activity"></i> Guía de Poda de Aguacate
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Pillars / Why Us Section -->
+<section class="section bg-white">
+  <div class="container text-center">
+    <h2 class="section-title">¿Por qué elegir Bioéxito?</h2>
+    <p class="section-subtitle">Acompañamos al agricultor de la provincia de Ocaña con pilares sólidos de calidad y sostenibilidad.</p>
+    
+    <div class="grid grid-3 pillars-grid">
+      <!-- Pillar 1 -->
+      <div class="pillar-card animate-fade-in">
+        <div class="pillar-icon">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <h3>Calidad Certificada</h3>
+        <p>Seleccionamos semillas con alto vigor genético y resistencia a plagas locales, garantizando un crecimiento sano de sus cultivos.</p>
+      </div>
+      <!-- Pillar 2 -->
+      <div class="pillar-card animate-fade-in">
+        <div class="pillar-icon">
+          <i class="bi bi-chat-heart"></i>
+        </div>
+        <h3>Asesoría en Terreno</h3>
+        <p>Nuestros expertos visitan tu finca en Ocaña y alrededores para orientar tus procesos de siembra, riego y control agronómico.</p>
+      </div>
+      <!-- Pillar 3 -->
+      <div class="pillar-card animate-fade-in">
+        <div class="pillar-icon">
+          <i class="bi bi-flower2"></i>
+        </div>
+        <h3>Prácticas Ecológicas</h3>
+        <p>Fomentamos técnicas de conservación del suelo, fertilización de origen orgánico y optimización responsable del recurso hídrico.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Special Avocado Banner -->
+<section class="section bg-organic avocado-banner">
+  <div class="container avocado-banner-container">
+    <div class="avocado-text animate-fade-in">
+      <span class="banner-tag">Especialidad de la Casa</span>
+      <h2>Líderes en Cultivo de Aguacate</h2>
+      <p>
+        El cultivo de aguacate en Ocaña es un motor de progreso. En Bioéxito te proveemos plántulas certificadas (Hass y Lorena) y te capacitamos en el **proceso de poda del aguacate**, una técnica clave para regular cosechas, mejorar la entrada de luz y elevar el calibre de tu fruta.
+      </p>
+      <a routerLink="/aguacate" class="btn btn-secondary">
+        Ver Manual de Poda Completo <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+    <div class="avocado-img-wrapper animate-fade-in">
+      <img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=800&q=80" alt="Cultivo de Aguacate" class="avocado-img" />
+    </div>
+  </div>
+</section>
+
+<!-- Featured Plants Section -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-header-flex">
+      <div>
+        <h2 class="section-title">Plantas Destacadas</h2>
+        <p class="section-subtitle">Las variedades más solicitadas por los agricultores y jardineros de la región.</p>
+      </div>
+      <a routerLink="/catalogo" class="btn btn-outline">Ver Todo el Catálogo</a>
+    </div>
+
+    <div class="grid grid-3 plants-grid">
+      @for (planta of featuredPlants(); track planta.id) {
+        <app-producto-card [planta]="planta" (verDetalle)="verDetallePlanta($event)"></app-producto-card>
+      }
+    </div>
+  </div>
+</section>

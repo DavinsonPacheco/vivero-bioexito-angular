@@ -1,0 +1,259 @@
+.hero-section {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  background-image: url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1800&q=80');
+  background-size: cover;
+  background-position: center;
+  color: var(--bg-white);
+  padding: var(--spacing-xl) 0;
+  margin-top: -75px; /* Offset the header pull-up */
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(27, 67, 50, 0.9) 0%, rgba(45, 106, 79, 0.7) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  max-width: 800px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 183, 3, 0.2);
+  color: var(--accent);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-md);
+  border: 1px solid rgba(255, 183, 3, 0.3);
+}
+
+.hero-title {
+  color: var(--bg-white);
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-md);
+  letter-spacing: -1px;
+
+  @media (min-width: 768px) {
+    font-size: 4rem;
+  }
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: var(--spacing-lg);
+  color: rgba(255, 255, 255, 0.9);
+
+  strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    font-size: 1.35rem;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  
+  @media (min-width: 576px) {
+    flex-direction: row;
+  }
+}
+
+.btn-lg {
+  padding: 1rem 2.2rem;
+  font-size: 1.1rem;
+}
+
+.btn-outline-white {
+  background-color: transparent;
+  color: var(--bg-white);
+  border: 2px solid var(--bg-white);
+  
+  &:hover {
+    background-color: var(--bg-white);
+    color: var(--primary-hover);
+    transform: translateY(-2px);
+  }
+}
+
+/* Section Headings */
+.section-title {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto var(--spacing-xl);
+  font-size: 1.05rem;
+}
+
+.section-header-flex {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: var(--spacing-lg);
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .section-title, .section-subtitle {
+    text-align: left;
+    margin-left: 0;
+  }
+  
+  .section-title::after {
+    margin-left: 0;
+  }
+}
+
+/* Pillars Section */
+.pillars-grid {
+  margin-top: var(--spacing-lg);
+}
+
+.pillar-card {
+  background-color: var(--bg-organic);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--box-shadow-lg);
+    background-color: var(--bg-white);
+    border-color: rgba(45, 106, 79, 0.15);
+  }
+
+  .pillar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 2rem;
+    margin-bottom: var(--spacing-md);
+    transition: var(--transition);
+  }
+
+  &:hover .pillar-icon {
+    background-color: var(--primary);
+    color: var(--bg-white);
+  }
+
+  h3 {
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+  }
+
+  p {
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}
+
+/* Avocado Promo Banner */
+.avocado-banner {
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.avocado-banner-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  align-items: center;
+
+  @media (min-width: 992px) {
+    flex-direction: row;
+    & > * {
+      flex: 1;
+    }
+  }
+}
+
+.banner-tag {
+  display: inline-block;
+  background-color: var(--primary-light);
+  color: var(--primary-hover);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-md);
+}
+
+.avocado-text {
+  h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    
+    &::after {
+      content: none;
+    }
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-dark);
+  }
+}
+
+.avocado-img-wrapper {
+  width: 100%;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--box-shadow-lg);
+}
+
+.avocado-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+
+/* Plants Grid */
+.plants-grid {
+  margin-top: var(--spacing-md);
+}

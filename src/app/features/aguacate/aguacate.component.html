@@ -1,0 +1,191 @@
+<!-- Header Banner -->
+<section class="page-banner">
+  <div class="banner-overlay"></div>
+  <div class="banner-content container animate-fade-in">
+    <h1>El Cultivo de Aguacate</h1>
+    <p>Guía técnica y agronómica para el manejo integral de la poda, clave de la productividad en la provincia de Ocaña.</p>
+  </div>
+</section>
+
+<!-- Introduction: Why Prune? -->
+<section class="section bg-white intro-section">
+  <div class="container intro-container">
+    <div class="intro-text animate-fade-in">
+      <h2>¿Por qué es fundamental la poda?</h2>
+      <p class="lead-text">
+        El aguacate es una especie con un vigor vegetativo excepcional. Sin una poda planificada, las copas se cierran impidiendo el paso del sol y reduciendo drásticamente las cosechas.
+      </p>
+      <p>
+        En la región de **Ocaña**, donde la radiación solar y la humedad varían según la altitud de la finca, la poda se convierte en la herramienta principal del agricultor para lograr cosechas constantes y frutos de calidad de exportación.
+      </p>
+    </div>
+
+    <!-- 5 Benefits Grid -->
+    <div class="grid grid-2 benefits-small-grid animate-fade-in">
+      <div class="benefit-item">
+        <span class="num">01</span>
+        <div>
+          <h4>Luz y Aireación</h4>
+          <p>Maximiza la fotosíntesis en las ramas internas y seca el rocío rápidamente, reduciendo la humedad foliar.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <span class="num">02</span>
+        <div>
+          <h4>Control de Tamaño</h4>
+          <p>Mantiene copas bajas que reducen costes de fumigación y facilitan la recolección manual de la fruta.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <span class="num">03</span>
+        <div>
+          <h4>Prevención de Plagas</h4>
+          <p>Elimina madera enferma y chupones donde se refugian barrenadores del fruto y trips.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <span class="num">04</span>
+        <div>
+          <h4>Mitigación de Vecería</h4>
+          <p>Equilibra la relación madera-hoja para atenuar la alternancia de cosechas abundantes y nulas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stepper Section: Pruning Types -->
+<section class="section bg-organic stepper-section">
+  <div class="container">
+    <div class="section-center-header">
+      <h2>Tipos de Poda en el Aguacate</h2>
+      <p class="section-subtitle">El ciclo de poda acompaña la vida del árbol. Haz clic en las etapas para ver las especificaciones técnicas.</p>
+    </div>
+
+    <!-- Stepper Navigation -->
+    <div class="stepper-nav-wrapper animate-fade-in">
+      <div class="stepper-progress-bar">
+        <div class="stepper-progress-fill" [style.width.%]="((selectedStep() - 1) / (etapas().length - 1)) * 100"></div>
+      </div>
+      
+      <div class="stepper-steps">
+        @for (etapa of etapas(); track etapa.id) {
+          <button 
+            class="step-circle" 
+            [class.active]="selectedStep() === etapa.id"
+            [class.completed]="selectedStep() > etapa.id"
+            (click)="setStep(etapa.id)"
+            [title]="etapa.titulo"
+          >
+            <span class="step-num">{{ etapa.id }}</span>
+            <span class="step-label">{{ etapa.titulo.split(' ')[2] || etapa.titulo }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Active Step Content Card -->
+    <div class="step-content-card animate-fade-in" *ngIf="activeEtapa() as etapa">
+      <div class="step-header">
+        <div class="step-title-wrapper">
+          <div class="step-icon-bg">
+            <i class="bi" [ngClass]="etapa.icono"></i>
+          </div>
+          <div>
+            <span class="step-sub">Fase {{ etapa.id }} del Cultivo</span>
+            <h3>{{ etapa.titulo }}</h3>
+          </div>
+        </div>
+        <div class="step-epoca-tag">
+          <i class="bi bi-calendar3"></i> Época recomendada: <strong>{{ etapa.epocaRecomendada }}</strong>
+        </div>
+      </div>
+      
+      <div class="step-body">
+        <p class="step-desc">{{ etapa.descripcion }}</p>
+        
+        <div class="step-technical-list">
+          <h4><i class="bi bi-gear-fill"></i> Protocolo de Ejecución Técnica:</h4>
+          <ul>
+            @for (detalle of etapa.detallesTecnicos; track detalle) {
+              <li><i class="bi bi-arrow-right-short"></i> {{ detalle }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-footer-actions">
+        <button class="btn btn-outline" (click)="prevStep()" [disabled]="selectedStep() === 1">
+          <i class="bi bi-chevron-left"></i> Anterior
+        </button>
+        <button class="btn btn-primary" (click)="nextStep()" [disabled]="selectedStep() === etapas().length">
+          Siguiente <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Practical Recommendations -->
+<section class="section bg-white recommendations-section">
+  <div class="container">
+    <h2>Recomendaciones Prácticas de Campo</h2>
+    <p class="section-subtitle">Consejos de seguridad e higiene para garantizar el éxito de la poda en tu finca.</p>
+    
+    <div class="grid grid-3 recommendations-grid">
+      @for (rec of recomendaciones(); track rec.titulo) {
+        <div class="rec-card animate-fade-in" [ngClass]="rec.tipo.toLowerCase()">
+          <span class="rec-type-badge">{{ rec.tipo }}</span>
+          <div class="rec-icon">
+            <i class="bi" [ngClass]="rec.icono"></i>
+          </div>
+          <h3>{{ rec.titulo }}</h3>
+          <p>{{ rec.descripcion }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Glossary Section -->
+<section class="section bg-organic glossary-section">
+  <div class="container">
+    <div class="glossary-header-flex">
+      <div>
+        <h2>Glosario de Términos Agrícolas</h2>
+        <p class="section-subtitle">Vocabulario especializado sobre la fisiología y poda del aguacate.</p>
+      </div>
+      
+      <!-- Glossary Search -->
+      <div class="glossary-search">
+        <i class="bi bi-filter-left search-icon-gl"></i>
+        <input 
+          type="text" 
+          placeholder="Filtrar glosario..." 
+          [value]="searchTermGlosario()" 
+          (input)="onGlossarySearch($event)"
+          class="gl-search-input"
+        />
+        @if (searchTermGlosario()) {
+          <button class="clear-btn" (click)="clearGlossarySearch()"><i class="bi bi-x"></i></button>
+        }
+      </div>
+    </div>
+
+    <!-- Glossary List -->
+    @if (filteredGlosario().length > 0) {
+      <div class="glossary-grid animate-fade-in">
+        @for (item of filteredGlosario(); track item.termino) {
+          <div class="glossary-card">
+            <h4>{{ item.termino }}</h4>
+            <p>{{ item.definicion }}</p>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="glossary-empty animate-fade-in">
+        <p>No se encontraron términos que coincidan con "{{ searchTermGlosario() }}"</p>
+      </div>
+    }
+  </div>
+</section>

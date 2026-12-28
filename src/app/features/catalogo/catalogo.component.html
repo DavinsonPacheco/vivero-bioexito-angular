@@ -1,0 +1,127 @@
+<!-- Header Banner -->
+<section class="page-banner">
+  <div class="banner-overlay"></div>
+  <div class="banner-content container animate-fade-in">
+    <h1>Catálogo de Plantas</h1>
+    <p>Explora nuestra selección de plántulas de frutales, cítricos y plantas ornamentales adaptadas a la región de Ocaña.</p>
+  </div>
+</section>
+
+<!-- Filter and Search Area -->
+<section class="section bg-white filter-section">
+  <div class="container">
+    <div class="filters-wrapper animate-fade-in">
+      <!-- Search Input -->
+      <div class="search-box">
+        <i class="bi bi-search search-icon"></i>
+        <input 
+          type="text" 
+          placeholder="Buscar planta por nombre o descripción..." 
+          [value]="searchTerm()" 
+          (input)="onSearchInput($event)"
+          class="search-input"
+        />
+        @if (searchTerm()) {
+          <button class="clear-btn" (click)="clearSearch()"><i class="bi bi-x-circle-fill"></i></button>
+        }
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="category-tabs">
+        @for (cat of categorias; track cat) {
+          <button 
+            class="tab-btn" 
+            [class.active]="selectedCategory() === cat"
+            (click)="onSelectCategory(cat)"
+          >
+            {{ cat }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Catalog Grid Section -->
+<section class="section bg-organic catalogo-grid-section">
+  <div class="container">
+    @if (plantas().length > 0) {
+      <div class="grid grid-3">
+        @for (planta of plantas(); track planta.id) {
+          <app-producto-card 
+            [planta]="planta" 
+            (verDetalle)="openModal($event)"
+          ></app-producto-card>
+        }
+      </div>
+    } @else {
+      <!-- Empty State -->
+      <div class="empty-state animate-fade-in">
+        <i class="bi bi-tree-fill empty-icon"></i>
+        <h3>No se encontraron resultados</h3>
+        <p>No encontramos plantas que coincidan con "{{ searchTerm() }}" en la categoría "{{ selectedCategory() }}".</p>
+        <button class="btn btn-primary" (click)="clearSearch(); onSelectCategory('Todos')">
+          Restablecer Filtros
+        </button>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Detail Modal -->
+@if (selectedPlanta(); as planta) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <div class="modal-card animate-fade-in" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeModal()"><i class="bi bi-x-lg"></i></button>
+      
+      <div class="modal-grid">
+        <!-- Col 1: Image -->
+        <div class="modal-img-wrapper">
+          <img [src]="planta.imagen" [alt]="planta.nombre" class="modal-img" />
+          <span class="modal-badge-cat" [ngClass]="planta.categoria.toLowerCase()">{{ planta.categoria }}</span>
+        </div>
+        
+        <!-- Col 2: Content -->
+        <div class="modal-content-body">
+          <h2 class="modal-title">{{ planta.nombre }}</h2>
+          <p class="modal-scientific">{{ planta.nombreCientifico }}</p>
+          <div class="modal-meta">
+            <span class="modal-price">{{ planta.precio | currency:'COP':'symbol-narrow':'1.0-0' }}</span>
+            <span class="modal-care-tag" [ngClass]="planta.dificultadCuidado.toLowerCase()">
+              Cuidado: <strong>{{ planta.dificultadCuidado }}</strong>
+            </span>
+          </div>
+          <p class="modal-desc">{{ planta.descripcion }}</p>
+          
+          <!-- Care instructions -->
+          <div class="modal-section-info">
+            <h3><i class="bi bi-heart-fill"></i> Cuidados Recomendados</h3>
+            <ul>
+              @for (cuidado of planta.cuidados; track cuidado) {
+                <li><i class="bi bi-check2-circle"></i> {{ cuidado }}</li>
+              }
+            </ul>
+          </div>
+          
+          <!-- Benefits (if any) -->
+          @if (planta.beneficios && planta.beneficios.length > 0) {
+            <div class="modal-section-info">
+              <h3><i class="bi bi-award-fill"></i> Beneficios Clave</h3>
+              <ul>
+                @for (beneficio of planta.beneficios; track beneficio) {
+                  <li><i class="bi bi-bookmark-star-fill"></i> {{ beneficio }}</li>
+                }
+              </ul>
+            </div>
+          }
+          
+          <div class="modal-actions">
+            <a routerLink="/contacto" (click)="closeModal()" class="btn btn-primary">
+              <i class="bi bi-chat-dots-fill"></i> Solicitar Asesoría de Compra
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

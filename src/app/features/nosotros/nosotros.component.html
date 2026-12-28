@@ -1,0 +1,105 @@
+<!-- Header Banner -->
+<section class="page-banner">
+  <div class="banner-overlay"></div>
+  <div class="banner-content container animate-fade-in">
+    <h1>Nuestra Empresa</h1>
+    <p>Conoce la historia, valores y el compromiso de Vivero Bioéxito con el agro en Ocaña.</p>
+  </div>
+</section>
+
+<!-- History Section -->
+<section class="section bg-white">
+  <div class="container history-container">
+    <div class="history-text animate-fade-in">
+      <h2>Nuestra Historia</h2>
+      <p>{{ empresaInfo.historia }}</p>
+      <div class="quote-box">
+        <p>"Nuestra mayor satisfacción es ver prosperar el huerto de cada agricultor que confía en nosotros."</p>
+        <span>— Fundadores de Bioéxito</span>
+      </div>
+    </div>
+    <div class="history-img-wrapper animate-fade-in">
+      <img src="https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?auto=format&fit=crop&w=800&q=80" alt="Historia de Bioéxito" class="history-img" />
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision Section -->
+<section class="section bg-organic">
+  <div class="container">
+    <div class="grid grid-2 mv-grid">
+      <!-- Mission -->
+      <div class="mv-card animate-fade-in">
+        <div class="mv-icon">
+          <i class="bi bi-bullseye"></i>
+        </div>
+        <h2>Misión</h2>
+        <p>{{ empresaInfo.mision }}</p>
+      </div>
+
+      <!-- Vision -->
+      <div class="mv-card animate-fade-in">
+        <div class="mv-icon">
+          <i class="bi bi-eye"></i>
+        </div>
+        <h2>Visión</h2>
+        <p>{{ empresaInfo.vision }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values Section -->
+<section class="section bg-white">
+  <div class="container text-center">
+    <h2>Nuestros Valores</h2>
+    <p class="section-subtitle">Los principios fundamentales que guían cada entrega y asesoría agrícola.</p>
+    
+    <div class="grid grid-4 values-grid">
+      @for (valor of empresaInfo.valores; track valor.titulo) {
+        <div class="value-card animate-fade-in">
+          <div class="value-icon">
+            <i class="bi" [ngClass]="valor.icono"></i>
+          </div>
+          <h3>{{ valor.titulo }}</h3>
+          <p>{{ valor.descripcion }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Location Spotlight -->
+<section class="section bg-organic location-spotlight">
+  <div class="container location-container">
+    <div class="location-img-wrapper animate-fade-in">
+      <!-- Image illustrating regional farm/Ocaña style landscape -->
+      <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=80" alt="Ubicación Bioéxito en Ocaña" class="location-img" />
+    </div>
+    <div class="location-text animate-fade-in">
+      <h2>Raíces Ocañeras</h2>
+      <p>
+        Estamos orgullosamente ubicados en la histórica provincia de **Ocaña, Norte de Santander**. El clima y los suelos de nuestra región brindan condiciones ideales para la aclimatación de plántulas de alta productividad.
+      </p>
+      <div class="location-details">
+        <div class="loc-item">
+          <i class="bi bi-geo-alt-fill"></i>
+          <div>
+            <h4>Dirección de Despacho</h4>
+            <p>{{ empresaInfo.ubicacion.direccion }}, {{ empresaInfo.ubicacion.ciudad }}</p>
+          </div>
+        </div>
+        <div class="loc-item">
+          <i class="bi bi-info-circle-fill"></i>
+          <div>
+            <h4>Indicaciones</h4>
+            <p>{{ empresaInfo.ubicacion.indicaciones }}</p>
+          </div>
+        </div>
+      </div>
+      <a routerLink="/contacto" class="btn btn-primary">
+        ¿Cómo llegar? Ver Contacto
+      </a>
+    </div>
+  </div>
+</section>

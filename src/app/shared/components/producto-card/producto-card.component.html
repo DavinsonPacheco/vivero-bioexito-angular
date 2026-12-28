@@ -1,0 +1,27 @@
+<div class="card animate-fade-in">
+  <!-- Card Header Image -->
+  <div class="card-img-wrapper">
+    <img [src]="planta().imagen" [alt]="planta().nombre" loading="lazy" class="card-img" />
+    <span class="card-category" [ngClass]="planta().categoria.toLowerCase()">
+      {{ planta().categoria }}
+    </span>
+    @if (planta().popular) {
+      <span class="card-badge">Popular</span>
+    }
+  </div>
+
+  <!-- Card Body -->
+  <div class="card-body">
+    <h3 class="card-title">{{ planta().nombre }}</h3>
+    <p class="card-scientific">{{ planta().nombreCientifico }}</p>
+    <p class="card-desc">{{ planta().descripcionCorta }}</p>
+    
+    <div class="card-footer">
+      <span class="card-price">{{ planta().precio | currency:'COP':'symbol-narrow':'1.0-0' }}</span>
+      <button class="btn-card" (click)="onVerDetalle()">
+        <span>Detalles</span>
+        <i class="bi bi-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+</div>
